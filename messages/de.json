@@ -167,5 +167,25 @@
     "mb073bca1c7e5": "Benutzerbild von {name}",
     "articleContents": "Artikelinhalt",
     "clearSearch": "Suche löschen"
+  },
+  "shell": {
+    "navLabel": "Hauptnavigation",
+    "home": "Start",
+    "apps": "Apps",
+    "timeline": "Zeitleiste",
+    "you": "Du",
+    "youWithUnread": "Du, {count, plural, one {# ungelesene Benachrichtigung} other {# ungelesene Benachrichtigungen}}",
+    "close": "Schließen",
+    "admin": "Administrator",
+    "notifications": "Benachrichtigungen",
+    "settings": "Einstellungen",
+    "appSettings": "App-Einstellungen",
+    "theme": "Thema",
+    "themeLight": "Hell",
+    "themeDark": "Dunkel",
+    "themeSystem": "System",
+    "signOut": "Abmelden",
+    "appList": "App-Liste",
+    "appListUnavailable": "Die App-Liste ist gerade nicht erreichbar."
   }
 }
