@@ -167,5 +167,25 @@
     "mb073bca1c7e5": "Avatar de {name}",
     "articleContents": "Sommaire de l’article",
     "clearSearch": "Effacer la recherche"
+  },
+  "shell": {
+    "navLabel": "Principale",
+    "home": "Accueil",
+    "apps": "Apps",
+    "timeline": "Chronologie",
+    "you": "Vous",
+    "youWithUnread": "Vous, {count, plural, one {# notification non lue} other {# notifications non lues}}",
+    "close": "Fermer",
+    "admin": "Administrateur",
+    "notifications": "Notifications",
+    "settings": "Réglages",
+    "appSettings": "Réglages de l'app",
+    "theme": "Thème",
+    "themeLight": "Clair",
+    "themeDark": "Sombre",
+    "themeSystem": "Système",
+    "signOut": "Déconnexion",
+    "appList": "Liste des apps",
+    "appListUnavailable": "La liste des apps est indisponible pour le moment."
   }
 }

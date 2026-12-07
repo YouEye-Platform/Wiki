@@ -167,5 +167,25 @@
     "mb073bca1c7e5": "Avatar for {name}",
     "articleContents": "Article contents",
     "clearSearch": "Clear search"
+  },
+  "shell": {
+    "navLabel": "Main",
+    "home": "Home",
+    "apps": "Apps",
+    "timeline": "Timeline",
+    "you": "You",
+    "youWithUnread": "You, {count, plural, one {# unread notification} other {# unread notifications}}",
+    "close": "Close",
+    "admin": "Administrator",
+    "notifications": "Notifications",
+    "settings": "Settings",
+    "appSettings": "App settings",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "signOut": "Sign out",
+    "appList": "App list",
+    "appListUnavailable": "The app list can't be reached right now."
   }
 }
