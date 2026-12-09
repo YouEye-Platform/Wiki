@@ -1,5 +1,5 @@
-FROM node:24.22.3-bookworm-slim AS base
-RUN npm install --global pnpm@10.6.2
+FROM node:24.24.0-bookworm-slim AS base
+RUN npm install --global pnpm@10.34.9
 
 FROM base AS deps
 WORKDIR /app
@@ -13,7 +13,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build
 
-FROM node:24.22.3-bookworm-slim AS runner
+FROM node:24.24.0-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
