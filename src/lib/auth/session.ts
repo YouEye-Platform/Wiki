@@ -22,7 +22,7 @@ export function initSession(appId: string): void {
 }
 
 /**
- * The session cookie for an app id, the middleware's rule: "ye-wiki" → "ye-wiki-session" (no double prefix),
+ * The session cookie for an app id, the proxy's rule: "ye-wiki" → "ye-wiki-session" (no double prefix),
  * "wiki" → "ye-wiki-session". The sign-in and sign-out routes use it with their own appId, so they never depend on
  * initSession() or YOUEYE_APP_ID having been set in their runtime.
  */

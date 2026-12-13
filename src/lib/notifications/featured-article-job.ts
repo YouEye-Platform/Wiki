@@ -104,7 +104,7 @@ async function runFeaturedArticleNotification(): Promise<void> {
 export function startFeaturedArticleJob(): void {
   if (intervalId !== null) return; // Already running
 
-  console.log("[Featured Article Job] Scheduler started (fires daily at 8:00 AM)");
+  console.log("[Featured Article Job] Scheduler started (fires daily at 8:00 AM server time)");
 
   // Check every minute
   intervalId = setInterval(runFeaturedArticleNotification, 60_000);

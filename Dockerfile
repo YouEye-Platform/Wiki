@@ -1,10 +1,10 @@
-FROM node:24.24.0-bookworm-slim AS base
-RUN npm install --global pnpm@10.34.9
+FROM node:26.15.0-bookworm-slim AS base
+RUN npm install --global pnpm@12.29.0
 
 FROM base AS deps
 WORKDIR /app
 COPY package.json pnpm-lock.yaml ./
-COPY .npmrc ./
+COPY pnpm-workspace.yaml ./
 RUN pnpm install --frozen-lockfile
 
 FROM base AS builder
@@ -13,7 +13,7 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN pnpm run build
 
-FROM node:24.24.0-bookworm-slim AS runner
+FROM node:26.15.0-bookworm-slim AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV HOSTNAME=0.0.0.0
