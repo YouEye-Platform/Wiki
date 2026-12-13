@@ -1,9 +1,9 @@
-import { createCanvasMiddleware } from "@/lib/middleware";
+import { createCanvasProxy } from "@/lib/proxy";
 import { initSession } from "@/lib/auth";
 
 initSession("ye-wiki");
 
-export const middleware = createCanvasMiddleware({
+export const proxy = createCanvasProxy({
   appId: "ye-wiki",
   publicRoutes: ["/embed/", "/api/wiki/suggest", "/api/wiki/media/"],
 });
