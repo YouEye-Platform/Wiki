@@ -6,12 +6,11 @@ import { LocaleRefresh } from "@/components/locale-refresh";
  * Root Layout — Wiki App (Canvas SDK rebuild)
  */
 
-import { InstallBanner } from "@/components/pwa/install-banner";
 import type { Metadata, Viewport } from "next";
 import { NextIntlClientProvider } from "next-intl";
 import { getMessages } from "next-intl/server";
 import "./globals.css";
-import { getSession } from "@/lib/auth";
+import { getPageSession } from "@/lib/auth/page-session";
 import { createApiClient } from "@/lib/api";
 import {
   getThemeCSSVariables,
@@ -19,9 +18,6 @@ import {
   generateThemeStyle,
   generateSystemThemeScript,
 } from "@/lib/theme";
-import { WikiHeader } from "@/components/layout/wiki-header";
-import { HeaderSearchBar } from "@/components/layout/header-search-bar";
-import { LaunchRequirementsBanner } from "@/components/launch-requirements-banner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const translateInterface = await getInterfaceTranslations("interface");
@@ -44,24 +40,22 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
+/**
+ * The root layout: the page itself, its look and its language, for every route. The header (and the phone's bar)
+ * is the app pages' own (`(app)/layout.tsx`): the embeds (`/embed/…`) are outside that group, so the server sends
+ * them without it and without the overlay frames its buttons load.
+ */
 export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const session = await getSession("ye-wiki").catch(() => null);
+  const session = await getPageSession("ye-wiki").catch(() => null);
 
   let headerConfig = null;
-  let launchRequirements = null;
-  let userLang = "en";
   if (session) {
     const api = createApiClient("ye-wiki");
-    [headerConfig, launchRequirements] = await Promise.all([
-      api.fetchHeaderConfig(session.userId),
-      api.getLaunchRequirements(session.userId),
-    ]);
-    const settings = await api.getUserSettings(session.userId).catch(() => ({} as Record<string, unknown>));
-    userLang = typeof settings.language === "string" ? settings.language : "en";
+    headerConfig = await api.fetchHeaderConfig(session.userId);
   }
 
   const cssVariables = getThemeCSSVariables(headerConfig);
@@ -89,12 +83,7 @@ export default async function RootLayout({
       <body className="min-h-screen bg-background text-foreground antialiased">
         <NextIntlClientProvider locale={locale} messages={messages}>
           <LocaleRefresh locale={locale} endpoint="/api/locale" />
-          <WikiHeader>
-            <HeaderSearchBar lang={userLang} />
-          </WikiHeader>
-          <LaunchRequirementsBanner appName="Wiki" requirements={launchRequirements} />
-          <main>{children}</main>
-          <InstallBanner appName="Wiki" />
+          {children}
         </NextIntlClientProvider>
       </body>
     </html>
